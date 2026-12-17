@@ -112,6 +112,73 @@ section{padding:85px 0}
 }
 .story-panel p{color:#e1e9e2;margin-bottom:20px}
 .story-panel .btn{background:#fff;color:var(--green);border-color:#fff}
+  .story-form{
+ max-width:700px;
+ margin:30px auto 0;
+ padding:30px;
+ background:#fff;
+ color:var(--ink);
+ border-radius:10px;
+ text-align:left;
+}
+.form-group{margin-bottom:20px}
+.story-form label{
+ display:block;
+ color:var(--green);
+ font-weight:700;
+ margin-bottom:7px;
+ font-size:14px;
+}
+.story-form input,
+.story-form select,
+.story-form textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #d8d4c9;
+ border-radius:5px;
+ background:#fff;
+ color:var(--ink);
+ font:inherit;
+ font-size:15px;
+}
+.story-form textarea{min-height:170px;resize:vertical}
+.story-form input:focus,
+.story-form select:focus,
+.story-form textarea:focus{
+ outline:2px solid var(--gold);
+ border-color:var(--gold);
+}
+.form-help{font-size:12px;color:var(--muted);margin-top:5px}
+.form-check{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ margin:16px 0;
+ font-size:13px;
+ color:var(--muted);
+}
+.form-check input{width:auto;margin-top:5px}
+.form-check label{font-weight:400;color:var(--ink);margin:0}
+.story-form button{
+ width:100%;
+ border:0;
+ padding:15px;
+ border-radius:5px;
+ background:var(--green);
+ color:white;
+ font-weight:700;
+}
+.story-form button:disabled{opacity:.6;cursor:not-allowed}
+.form-message{
+ display:none;
+ margin-top:18px;
+ padding:13px;
+ border-radius:5px;
+ font-size:14px;
+}
+.form-success{display:block;background:#e8f2e9;color:#234638}
+.form-error{display:block;background:#fbe9e7;color:#8b2920}
+.hp-field{position:absolute;left:-5000px}
 .stories{background:#fff}
 .story-card{
  max-width:720px;margin:auto;padding:30px;
@@ -208,10 +275,73 @@ footer .copyright{margin-top:22px;color:#b7c8bb;font-size:12px}
    <h2 data-en="You can share what's on your mind." data-hi="आप अपने मन की बात साझा कर सकते हैं।">You can share what's on your mind.</h2>
    <p data-en="Whatever you're going through, your experience deserves to be heard. Share your story with Saathi." data-hi="आप जिस भी परिस्थिति से गुज़र रहे हैं, आपकी बात सुनी जानी चाहिए। अपनी कहानी साथी के साथ साझा करें।">Whatever you're going through, your experience deserves to be heard. Share your story with Saathi.</p>
   </div>
+
   <div class="story-panel">
-   <p data-en="You can choose whether your story may be considered for a public Saathi video. We will ask for your permission separately." data-hi="आप चुन सकते हैं कि आपकी कहानी को साथी के वीडियो में शामिल करने पर विचार किया जाए या नहीं। इसके लिए आपकी अलग से अनुमति ली जाएगी।">You can choose whether your story may be considered for a public Saathi video. We will ask for your permission separately.</p>
-   <a href="#contact" class="btn" data-en="Story submission coming soon" data-hi="कहानी भेजने की सुविधा जल्द आएगी">Story submission coming soon</a>
+   <p data-en="Your story will be reviewed privately. It will never be published without your separate permission." data-hi="आपकी कहानी निजी रूप से पढ़ी जाएगी। आपकी अलग अनुमति के बिना इसे कभी प्रकाशित नहीं किया जाएगा।">Your story will be reviewed privately. It will never be published without your separate permission.</p>
   </div>
+
+  <form class="story-form" id="saathiForm"
+   action="https://formspree.io/f/mdezdqza"
+   method="POST">
+
+   <input type="hidden" name="_subject" value="New SAATHI Story Submission">
+   <input type="hidden" name="language" id="formLanguage" value="English">
+
+   <div class="hp-field" aria-hidden="true">
+    <label>Leave this field empty</label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+   </div>
+
+   <div class="form-group">
+    <label for="storyName" data-en="Your name (optional)" data-hi="आपका नाम (ज़रूरी नहीं)">Your name (optional)</label>
+    <input id="storyName" type="text" name="name" maxlength="100" placeholder="Enter your name">
+   </div>
+
+   <div class="form-group">
+    <label for="storyEmail" data-en="Email address (optional)" data-hi="ईमेल (ज़रूरी नहीं)">Email address (optional)</label>
+    <input id="storyEmail" type="email" name="email" maxlength="150" placeholder="Enter your email">
+    <p class="form-help" data-en="Only share this if you would like Saathi to contact you." data-hi="इसे तभी दें जब आप चाहते हैं कि साथी आपसे संपर्क करे।">Only share this if you would like Saathi to contact you.</p>
+   </div>
+
+   <div class="form-group">
+    <label for="storyCategory" data-en="Choose a category" data-hi="अपनी कहानी का विषय चुनें">Choose a category</label>
+    <select id="storyCategory" name="category" required>
+     <option value="">Select a category</option>
+     <option>Loneliness</option>
+     <option>Relationships</option>
+     <option>Family</option>
+     <option>Friendship</option>
+     <option>Studies or Career</option>
+     <option>Personal Struggles</option>
+     <option>Other</option>
+    </select>
+   </div>
+
+   <div class="form-group">
+    <label for="storyText" data-en="Share your story" data-hi="अपनी कहानी लिखें">Share your story</label>
+    <textarea id="storyText" name="story" required minlength="20" maxlength="10000" placeholder="Take your time. We're here to listen..." ></textarea>
+    <p class="form-help" data-en="Please avoid sharing passwords, financial details or other highly sensitive information." data-hi="कृपया पासवर्ड, बैंक की जानकारी या बहुत निजी जानकारी साझा न करें।">Please avoid sharing passwords, financial details or other highly sensitive information.</p>
+   </div>
+
+   <div class="form-check">
+    <input type="checkbox" id="anonymous" name="anonymous" value="Yes">
+    <label for="anonymous" data-en="I prefer to share my story anonymously." data-hi="मैं अपनी कहानी गुमनाम रूप से साझा करना चाहता/चाहती हूँ।">I prefer to share my story anonymously.</label>
+   </div>
+
+   <div class="form-check">
+    <input type="checkbox" id="contactPermission" name="contact_permission" value="Yes">
+    <label for="contactPermission" data-en="Saathi may contact me using the email I provided to discuss my story." data-hi="साथी मेरी कहानी के बारे में बात करने के लिए दिए गए ईमेल पर मुझसे संपर्क कर सकता है।">Saathi may contact me using the email I provided to discuss my story.</label>
+   </div>
+
+   <div class="form-check">
+    <input type="checkbox" id="privacyAgree" required>
+    <label for="privacyAgree" data-en="I understand that my story will be reviewed privately and will not be published without my separate permission." data-hi="मैं समझता/समझती हूँ कि मेरी कहानी निजी रूप से पढ़ी जाएगी और मेरी अलग अनुमति के बिना प्रकाशित नहीं होगी।">I understand that my story will be reviewed privately and will not be published without my separate permission.</label>
+   </div>
+
+   <button type="submit" id="submitStory" data-en="Submit Your Story →" data-hi="अपनी कहानी भेजें →">Submit Your Story →</button>
+
+   <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+  </form>
  </div>
 </section>
 
@@ -268,6 +398,49 @@ footer .copyright{margin-top:22px;color:#b7c8bb;font-size:12px}
 
 <script>
 let hindi=false;
+const saathiForm = document.getElementById("saathiForm");
+const formMessage = document.getElementById("formMessage");
+const submitStory = document.getElementById("submitStory");
+
+saathiForm.addEventListener("submit", async function(event) {
+ event.preventDefault();
+
+ formMessage.className = "form-message";
+ formMessage.style.display = "none";
+ submitStory.disabled = true;
+ submitStory.textContent = "Sending...";
+
+ document.getElementById("formLanguage").value =
+  hindi ? "Hindi" : "English";
+
+ try {
+  const response = await fetch(saathiForm.action, {
+   method: "POST",
+   body: new FormData(saathiForm),
+   headers: { "Accept": "application/json" }
+  });
+
+  if (response.ok) {
+   saathiForm.reset();
+   formMessage.textContent = hindi
+    ? "आपकी कहानी साथी तक पहुँच गई है। इसे साझा करने के लिए धन्यवाद। ❤️"
+    : "Your story has reached Saathi. Thank you for trusting us. ❤️";
+   formMessage.className = "form-message form-success";
+   formMessage.style.display = "block";
+  } else {
+   throw new Error("Submission failed");
+  }
+ } catch (error) {
+  formMessage.textContent = hindi
+   ? "कहानी भेजने में समस्या हुई। कृपया दोबारा कोशिश करें।"
+   : "Something went wrong. Please try again.";
+  formMessage.className = "form-message form-error";
+  formMessage.style.display = "block";
+ }
+
+ submitStory.disabled = false;
+ submitStory.textContent = hindi ? "अपनी कहानी भेजें →" : "Submit Your Story →";
+});
 document.getElementById("language").addEventListener("click",function(){
  hindi=!hindi;
  document.documentElement.lang=hindi?"hi":"en";
