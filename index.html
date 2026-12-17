@@ -1,1 +1,291 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#234638">
+<title>SAATHI — You're Not Alone</title>
+<meta name="description" content="SAATHI is a community where every story matters. Talk, share, heal and grow.">
+<style>
+:root {
+  --green:#234638;
+  --green2:#315c48;
+  --cream:#f7f4ec;
+  --gold:#c59b51;
+  --ink:#25342c;
+  --muted:#68766d;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--cream);color:var(--ink);
+ line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+header{
+ position:sticky;top:0;z-index:10;
+ background:rgba(247,244,236,.96);
+ border-bottom:1px solid #e5e0d5;
+}
+.nav{
+ max-width:1150px;margin:auto;padding:15px 22px;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:3px;color:var(--green)}
+.logo span{color:var(--gold)}
+nav{display:flex;align-items:center;gap:25px;font-size:14px}
+nav a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{
+ border:1px solid #d8d4c9;background:transparent;
+ color:var(--green);padding:7px 12px;border-radius:20px;
+}
+.menu{display:none;border:0;background:none;font-size:25px;color:var(--green)}
+.container{max-width:1100px;margin:auto;padding:0 24px}
+.hero{
+ min-height:570px;display:flex;align-items:center;
+ padding:85px 0;
+ background:var(--cream);
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:55px;
+}
+.eyebrow{
+ color:var(--gold);font-size:12px;font-weight:700;
+ letter-spacing:3px;text-transform:uppercase;
+}
+h1{
+ color:var(--green);font-size:clamp(42px,6vw,67px);
+ line-height:1.12;letter-spacing:-2px;margin:20px 0;
+}
+.hero p{color:var(--muted);font-size:17px;max-width:500px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ display:inline-block;padding:13px 23px;border-radius:5px;
+ font-size:14px;font-weight:700;border:1px solid var(--green);
+}
+.primary{background:var(--green);color:white}
+.secondary{color:var(--green)}
+.btn:hover{opacity:.85}
+.hero-art{
+ min-height:360px;border-radius:180px 180px 12px 12px;
+ background:linear-gradient(145deg,#d9c8a5,#b6a27e 55%,#526a55);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:30px;position:relative;overflow:hidden;
+}
+.hero-art:before{
+ content:"";position:absolute;width:230px;height:230px;
+ background:#f7e4ad;filter:blur(55px);border-radius:50%;
+ top:30px;right:20px;opacity:.7;
+}
+.art-text{position:relative;color:#fff;font-size:28px;font-weight:600}
+.art-text small{display:block;font-size:12px;letter-spacing:3px;margin-top:12px}
+section{padding:85px 0}
+.section-title{text-align:center;max-width:650px;margin:0 auto 45px}
+.section-title h2{font-size:36px;color:var(--green);line-height:1.25;margin:12px 0}
+.section-title p{color:var(--muted)}
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about h2{font-size:37px;color:var(--green);line-height:1.25;margin:15px 0}
+.about p{color:var(--muted);margin:14px 0}
+.quote{
+ background:var(--cream);padding:35px;border-left:4px solid var(--gold);
+ color:var(--green);font-size:23px;font-weight:600;
+}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.value{
+ background:var(--cream);padding:25px;border-radius:8px;
+}
+.value h3{color:var(--green);margin-bottom:8px}
+.value p{font-size:14px;color:var(--muted)}
+.story{background:var(--green);color:#fff}
+.story .section-title h2{color:#fff}
+.story .section-title p{color:#d5e0d7}
+.story-panel{
+ max-width:700px;margin:auto;text-align:center;
+ border:1px solid #607b6c;border-radius:10px;padding:35px;
+}
+.story-panel p{color:#e1e9e2;margin-bottom:20px}
+.story-panel .btn{background:#fff;color:var(--green);border-color:#fff}
+.stories{background:#fff}
+.story-card{
+ max-width:720px;margin:auto;padding:30px;
+ border:1px solid #e7e3da;border-radius:8px;text-align:center;
+}
+.story-card h3{color:var(--green);margin-bottom:10px}
+.story-card p{color:var(--muted)}
+.involve{text-align:center}
+.involve h2{color:var(--green);font-size:34px;margin-bottom:12px}
+.involve p{color:var(--muted);max-width:580px;margin:0 auto}
+.contact{background:#ece9df}
+.contact-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:25px}
+.contact-links a{color:var(--green);font-weight:700}
+footer{background:#19372b;color:#fff;padding:35px 20px;text-align:center}
+footer .logo{color:#fff}
+footer p{font-size:13px;color:#d2ddd4;margin-top:8px}
+footer .footer-links{margin-top:15px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:13px}
+footer .copyright{margin-top:22px;color:#b7c8bb;font-size:12px}
+@media(max-width:760px){
+ nav{display:none;position:absolute;top:65px;left:0;width:100%;
+ background:var(--cream);padding:20px;flex-direction:column;
+ border-bottom:1px solid #ddd}
+ nav.open{display:flex}
+ .menu{display:block}
+ .hero{padding:60px 0}
+ .hero-grid,.about-grid{grid-template-columns:1fr;gap:35px}
+ .hero-art{min-height:280px}
+ .values{grid-template-columns:1fr}
+ section{padding:65px 0}
+ .section-title h2,.about h2{font-size:30px}
+ .story-panel{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a href="#home" class="logo">SAATHI<span>.</span></a>
+  <nav id="navigation">
+   <a href="#home" data-en="Home" data-hi="होम">Home</a>
+   <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+   <a href="#share" data-en="Share Your Story" data-hi="अपनी कहानी साझा करें">Share Your Story</a>
+   <a href="#stories" data-en="Stories" data-hi="कहानियाँ">Stories</a>
+   <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+  </nav>
+  <div class="nav-right">
+   <button class="lang" id="language">हिंदी</button>
+   <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow" data-en="A COMMUNITY THAT LISTENS" data-hi="एक ऐसा समुदाय जो सुनता है">A COMMUNITY THAT LISTENS</div>
+   <h1 data-en="You're Not Alone." data-hi="आप अकेले नहीं हैं।">You're Not Alone.</h1>
+   <p data-en="Sometimes, all we need is someone who listens without judging. Saathi is a place to share, be understood and find possible ways forward." data-hi="कभी-कभी हमें बस किसी ऐसे इंसान की ज़रूरत होती है जो बिना किसी फैसले के हमारी बात सुने। साथी एक ऐसी जगह है जहाँ आप अपनी बात साझा कर सकते हैं और समझे जा सकते हैं।">Sometimes, all we need is someone who listens without judging. Saathi is a place to share, be understood and find possible ways forward.</p>
+   <div class="buttons">
+    <a href="#share" class="btn primary" data-en="Share Your Story →" data-hi="अपनी कहानी साझा करें →">Share Your Story →</a>
+    <a href="#about" class="btn secondary" data-en="Know About Us" data-hi="हमारे बारे में जानें">Know About Us</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="art-text">Every story<br>matters.<small>TALK · SHARE · HEAL · GROW</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="container">
+  <div class="about-grid">
+   <div>
+    <div class="eyebrow" data-en="OUR PURPOSE" data-hi="हमारा उद्देश्य">OUR PURPOSE</div>
+    <h2 data-en="A little space to feel heard." data-hi="एक छोटी सी जगह, जहाँ आपकी बात सुनी जाए।">A little space to feel heard.</h2>
+    <p data-en="Everyone has a story. But not everyone has someone to share it with. Saathi was created with one simple thought: nobody should feel that their voice doesn't matter." data-hi="हर किसी की एक कहानी होती है, लेकिन हर किसी के पास उसे सुनने वाला नहीं होता। साथी की शुरुआत एक सोच से हुई: किसी को भी यह महसूस नहीं होना चाहिए कि उसकी बात की कोई अहमियत नहीं है।">Everyone has a story. But not everyone has someone to share it with. Saathi was created with one simple thought: nobody should feel that their voice doesn't matter.</p>
+   </div>
+   <div class="quote" data-en="“Sometimes being heard is the first step towards feeling better.”" data-hi="“कभी-कभी किसी का हमारी बात सुन लेना ही बेहतर महसूस करने की पहली शुरुआत होती है।”">“Sometimes being heard is the first step towards feeling better.”</div>
+  </div>
+  <div class="values">
+   <div class="value"><h3 data-en="Listen" data-hi="सुनें">Listen</h3><p data-en="Every voice deserves attention and respect." data-hi="हर आवाज़ ध्यान और सम्मान की हकदार है।">Every voice deserves attention and respect.</p></div>
+   <div class="value"><h3 data-en="Understand" data-hi="समझें">Understand</h3><p data-en="Listen without judging someone's experience." data-hi="बिना किसी को जज किए उसकी बात समझें।">Listen without judging someone's experience.</p></div>
+   <div class="value"><h3 data-en="Support" data-hi="साथ दें">Support</h3><p data-en="Explore possible solutions together." data-hi="मिलकर संभावित समाधान खोजें।">Explore possible solutions together.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="story" id="share">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow" data-en="YOUR STORY MATTERS" data-hi="आपकी कहानी मायने रखती है">YOUR STORY MATTERS</div>
+   <h2 data-en="You can share what's on your mind." data-hi="आप अपने मन की बात साझा कर सकते हैं।">You can share what's on your mind.</h2>
+   <p data-en="Whatever you're going through, your experience deserves to be heard. Share your story with Saathi." data-hi="आप जिस भी परिस्थिति से गुज़र रहे हैं, आपकी बात सुनी जानी चाहिए। अपनी कहानी साथी के साथ साझा करें।">Whatever you're going through, your experience deserves to be heard. Share your story with Saathi.</p>
+  </div>
+  <div class="story-panel">
+   <p data-en="You can choose whether your story may be considered for a public Saathi video. We will ask for your permission separately." data-hi="आप चुन सकते हैं कि आपकी कहानी को साथी के वीडियो में शामिल करने पर विचार किया जाए या नहीं। इसके लिए आपकी अलग से अनुमति ली जाएगी।">You can choose whether your story may be considered for a public Saathi video. We will ask for your permission separately.</p>
+   <a href="#contact" class="btn" data-en="Story submission coming soon" data-hi="कहानी भेजने की सुविधा जल्द आएगी">Story submission coming soon</a>
+  </div>
+ </div>
+</section>
+
+<section class="stories" id="stories">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow" data-en="REAL EXPERIENCES" data-hi="सच्चे अनुभव">REAL EXPERIENCES</div>
+   <h2 data-en="Every story has something to teach us." data-hi="हर कहानी हमें कुछ सिखाती है।">Every story has something to teach us.</h2>
+   <p data-en="A space for experiences, understanding and hope." data-hi="अनुभव, समझ और उम्मीद के लिए एक जगह।">A space for experiences, understanding and hope.</p>
+  </div>
+  <div class="story-card">
+   <h3 data-en="Your story could be here." data-hi="आपकी कहानी यहाँ हो सकती है।">Your story could be here.</h3>
+   <p data-en="With permission, selected stories may be shared to help others feel understood and less alone." data-hi="अनुमति मिलने पर कुछ कहानियाँ साझा की जा सकती हैं ताकि दूसरे लोग भी खुद को समझा हुआ और अकेलेपन से दूर महसूस करें।">With permission, selected stories may be shared to help others feel understood and less alone.</p>
+  </div>
+ </div>
+</section>
+
+<section class="involve">
+ <div class="container">
+  <div class="eyebrow" data-en="BE A PART OF SAATHI" data-hi="साथी का हिस्सा बनें">BE A PART OF SAATHI</div>
+  <h2 data-en="A little kindness can make a difference." data-hi="थोड़ी सी संवेदनशीलता बड़ा बदलाव ला सकती है।">A little kindness can make a difference.</h2>
+  <p data-en="Listen to someone. Share this initiative. Help us create a community where people feel comfortable speaking about their experiences." data-hi="किसी की बात सुनें। इस पहल को साझा करें। ऐसा समुदाय बनाने में मदद करें जहाँ लोग अपने अनुभव खुलकर बता सकें।">Listen to someone. Share this initiative. Help us create a community where people feel comfortable speaking about their experiences.</p>
+  <div class="buttons" style="justify-content:center">
+   <a class="btn primary" href="#contact" data-en="Connect With Us" data-hi="हमसे जुड़ें">Connect With Us</a>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container">
+  <div class="section-title">
+   <div class="eyebrow" data-en="LET'S CONNECT" data-hi="जुड़ें हमारे साथ">LET'S CONNECT</div>
+   <h2 data-en="Stay connected with Saathi." data-hi="साथी के साथ जुड़े रहें।">Stay connected with Saathi.</h2>
+   <p data-en="Follow our journey and become a part of this initiative." data-hi="हमारी इस यात्रा से जुड़ें और इस पहल का हिस्सा बनें।">Follow our journey and become a part of this initiative.</p>
+   <div class="contact-links">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="logo">SAATHI<span>.</span></div>
+ <p>You're Not Alone. ❤️</p>
+ <div class="footer-links">
+  <a href="#about">About</a>
+  <a href="#share">Share Your Story</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <p class="copyright">© <span id="year"></span> SAATHI. All rights reserved.</p>
+</footer>
+
+<script>
+let hindi=false;
+document.getElementById("language").addEventListener("click",function(){
+ hindi=!hindi;
+ document.documentElement.lang=hindi?"hi":"en";
+ document.querySelectorAll("[data-en]").forEach(el=>{
+  el.textContent=hindi?el.dataset.hi:el.dataset.en;
+ });
+ this.textContent=hindi?"English":"हिंदी";
+});
+document.getElementById("menu").addEventListener("click",function(){
+ document.getElementById("navigation").classList.toggle("open");
+});
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("navigation").classList.remove("open");
+ });
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
+
